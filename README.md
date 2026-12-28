@@ -1,6 +1,6 @@
 # 样板间 · SAMPLE ROOM
 
-个人博客：软件模板案例 + 工业现场项目记录。纯静态站，推到 GitHub 由 Pages 托管。
+个人博客：软件模板案例 + 工业现场项目记录。纯静态站，由 GitHub Pages 托管。
 
 - 线上地址：https://wufeidegithub.github.io/sample-room/
 - 作者：[@wufeidegithub](https://github.com/wufeidegithub)
@@ -28,10 +28,9 @@ sample-room/
 ├── index.html              页面骨架（header / main / footer）
 ├── assets/
 │   ├── site.css            全站样式
-│   ├── data.js             全部内容数据（CASES / FIELDS / CATS）← 日常只改这个
+│   ├── data.js             全部内容数据（CATS / CASES / FIELDS）← 日常只改这个
 │   └── app.js              路由与渲染逻辑
 ├── .nojekyll               关掉 Jekyll，静态文件原样发布
-├── .github/workflows/pages.yml   Pages 自动部署
 └── README.md
 ```
 
@@ -39,7 +38,7 @@ sample-room/
 
 ### 本地预览
 
-直接双击 `index.html` 即可（CSS/JS 走相对路径，`file://` 下也能跑）。或者：
+直接双击 `index.html` 即可（CSS/JS 走相对路径，`file://` 下也能跑）。或：
 
 ```bash
 python3 -m http.server 8000   # 然后访问 http://localhost:8000
@@ -89,11 +88,13 @@ python3 -m http.server 8000   # 然后访问 http://localhost:8000
 
 ## 五、部署
 
-已配好 `.github/workflows/pages.yml`：推 `main` 就自动构建发布，首次运行会自动开启 Pages。
+Pages 首次启用需要仓库管理员手动开一下（GitHub 账号级权限，API 建库时开不了）：
 
-如果自动部署不生效，手动兜底：仓库 Settings → Pages → Source 选 `Deploy from a branch` → `main` / `/ (root)` → Save。
+**Settings → Pages → Source 选 `Deploy from a branch` → 分支 `main`、目录 `/ (root)` → Save**
 
-首次部署后大约 1 分钟，地址：`https://wufeidegithub.github.io/sample-room/`。站内全部是 hash 路由（`#/...`），放在子路径下不用改任何链接。
+开启后大约 1 分钟上线：`https://wufeidegithub.github.io/sample-room/`。之后每次 push 到 `main` 都会自动重新发布，不用再碰设置。
+
+站内全部是 hash 路由（`#/...`），放在子路径下不用改任何链接。
 
 自定义域名：根目录加 `CNAME`（一行域名），DNS 配 CNAME 指向 `wufeidegithub.github.io`。
 
@@ -102,8 +103,8 @@ python3 -m http.server 8000   # 然后访问 http://localhost:8000
 ## 六、与其他站的关系
 
 `wufeidegithub.github.io`（根站，深色「技术笔记」，含 936/937 焊台维修长文）**保持不动**。
-两个站的定位不同：根站放单篇技术笔记，本站放「模板 + 现场」的结构化档案。
-后期若要合并，把根站的 `posts/936-soldering.html` 迁进本站 `assets/` 与 `CASES`/`FIELDS` 体系即可。
+两个站定位不同：根站放单篇技术笔记，本站放「模板 + 现场」的结构化档案。
+后期若要合并，把根站的 `posts/936-soldering.html` 迁进本站体系即可。
 
 ---
 
